@@ -23,12 +23,12 @@
   <header class="site-header" id="top">
     <div class="container site-header__inner">
       <a class="brand" href="#top" aria-label="Leefland Limburg — terug naar boven">
-        <svg width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-          <rect x="5" y="14" width="24" height="15" rx="2" fill="#e8a33d"/>
-          <path d="M2 16 17 4l15 12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-          <path d="M22 33c4-4 8-5 8-5s-1 5-3.5 6.5S22 33 22 33Z" fill="#2b6b4f"/>
+        <svg class="brand-logo" width="34" height="34" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+          <rect class="brand-logo__body" x="5" y="14" width="24" height="15" rx="2"/>
+          <path class="brand-logo__roof" d="M2 16 17 4l15 12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+          <path class="brand-logo__leaf" d="M22 33c4-4 8-5 8-5s-1 5-3.5 6.5S22 33 22 33Z"/>
         </svg>
-        <span>Leefland<span style="color:#e8a33d">Limburg</span></span>
+        <span>Leefland<span class="brand__accent">Limburg</span></span>
       </a>
 
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu openen of sluiten">
@@ -56,6 +56,10 @@
     <section class="hero" id="hero" data-section="hero">
       <div class="hero__media">
         <img class="hero__image" src="https://images.unsplash.com/photo-1501854140801-4d203c841933?auto=format&amp;fit=crop&amp;w=2000&amp;q=70"
+             srcset="https://images.unsplash.com/photo-1501854140801-4d203c841933?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w,
+                     https://images.unsplash.com/photo-1501854140801-4d203c841933?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w,
+                     https://images.unsplash.com/photo-1501854140801-4d203c841933?auto=format&amp;fit=crop&amp;w=2000&amp;q=70 2000w"
+             sizes="100vw"
              alt="Groene Limburgse vallei met glooiende heuvels" width="2000" height="1333" fetchpriority="high">
       </div>
       <div class="hero__overlay" aria-hidden="true"></div>
@@ -164,7 +168,10 @@
       <div class="container detail__grid">
         <div class="detail__media reveal">
           <img src="https://images.unsplash.com/photo-1470071457604-2b1adf073c2f?auto=format&amp;fit=crop&amp;w=1200&amp;q=70"
-               alt="Mistige groene heuvels in de Limburgse natuur" width="1200" height="900" loading="lazy">
+               srcset="https://images.unsplash.com/photo-1470071457604-2b1adf073c2f?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w,
+                       https://images.unsplash.com/photo-1470071457604-2b1adf073c2f?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w"
+               sizes="(max-width: 50em) 100vw, 50vw"
+               alt="Mistige groene heuvels in de Limburgse natuur" width="1200" height="900" loading="lazy" decoding="async">
         </div>
         <div class="detail__body reveal">
           <p class="section__eyebrow">Verbinden</p>
@@ -189,7 +196,10 @@
       <div class="container detail__grid detail--flip">
         <div class="detail__media reveal">
           <img src="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=70"
-               alt="Woning omringd door groen landschap in avondlicht" width="1200" height="900" loading="lazy">
+               srcset="https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w,
+                       https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w"
+               sizes="(max-width: 50em) 100vw, 50vw"
+               alt="Woning omringd door groen landschap in avondlicht" width="1200" height="900" loading="lazy" decoding="async">
         </div>
         <div class="detail__body reveal">
           <p class="section__eyebrow">Inspireren</p>
@@ -215,7 +225,10 @@
       <div class="container detail__grid">
         <div class="detail__media reveal">
           <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=1200&amp;q=70"
-               alt="Moderne duurzame woning met groene omgeving" width="1200" height="900" loading="lazy">
+               srcset="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w,
+                       https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w"
+               sizes="(max-width: 50em) 100vw, 50vw"
+               alt="Moderne duurzame woning met groene omgeving" width="1200" height="900" loading="lazy" decoding="async">
         </div>
         <div class="detail__body reveal">
           <p class="section__eyebrow">Een stem richting overheid</p>
@@ -242,7 +255,10 @@
       <div class="container detail__grid detail--flip">
         <div class="detail__media reveal">
           <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1200&amp;q=70"
-               alt="Zonnestralen in een groen bos" width="1200" height="900" loading="lazy">
+               srcset="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=800&amp;q=70 800w,
+                       https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&amp;fit=crop&amp;w=1200&amp;q=70 1200w"
+               sizes="(max-width: 50em) 100vw, 50vw"
+               alt="Zonnestralen in een groen bos" width="1200" height="900" loading="lazy" decoding="async">
         </div>
         <div class="detail__body reveal">
           <p class="section__eyebrow">De kracht van samen</p>
@@ -306,12 +322,12 @@
       <div class="footer-grid">
         <div class="footer-brand">
           <a class="brand" href="#top">
-            <svg width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
-              <rect x="5" y="14" width="24" height="15" rx="2" fill="#e8a33d"/>
-              <path d="M2 16 17 4l15 12" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <path d="M22 33c4-4 8-5 8-5s-1 5-3.5 6.5S22 33 22 33Z" fill="#2b6b4f"/>
+            <svg class="brand-logo" width="30" height="30" viewBox="0 0 34 34" fill="none" aria-hidden="true">
+              <rect class="brand-logo__body" x="5" y="14" width="24" height="15" rx="2"/>
+              <path class="brand-logo__roof" d="M2 16 17 4l15 12" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+              <path class="brand-logo__leaf" d="M22 33c4-4 8-5 8-5s-1 5-3.5 6.5S22 33 22 33Z"/>
             </svg>
-            <span>Leefland<span style="color:#e8a33d">Limburg</span></span>
+            <span>Leefland<span class="brand__accent">Limburg</span></span>
           </a>
           <p class="footer-note">
             Leefland Limburg verbindt bewonersinitiatieven die kiezen voor duurzaam, natuurinclusief
