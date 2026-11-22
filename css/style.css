@@ -44,6 +44,14 @@
   /* Lay-out */
   --container-max: 72rem;
   --header-height: 72px;
+
+  /* Breakpoints — @media ondersteunt geen var(), waarden hier documenteren
+     en literal synchroon houden met de @media-regels in dit bestand:
+     nav = 64em · tablet = 50em · mobile = 40em · small = 30em */
+  --bp-nav: 64em;
+  --bp-tablet: 50em;
+  --bp-mobile: 40em;
+  --bp-small: 30em;
 }
 
 /* ============================================================
@@ -76,6 +84,8 @@ h1, h2, h3 {
   letter-spacing: -0.01em;
   margin: 0 0 var(--space-2);
   color: var(--color-primary-deep);
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 h1 { font-size: clamp(2.25rem, 5vw, 3.9rem); }
 h2 { font-size: clamp(1.65rem, 3vw, 2.5rem); }
@@ -109,9 +119,16 @@ strong { font-weight: 600; }
 .skip-link:focus { top: var(--space-1); }
 
 :focus-visible {
-  outline: 3px solid var(--color-accent);
+  outline: 3px solid var(--color-primary-dark); /* #1d4a36 op #fbfcfa = 9,79:1 */
   outline-offset: 3px;
   border-radius: 4px;
+}
+/* Donkere vlakken: accent als focuskleur (#e8a33d op #0e2a1e = 7,11:1) */
+.site-header :focus-visible,
+.hero :focus-visible,
+.cta-panel :focus-visible,
+.site-footer :focus-visible {
+  outline-color: var(--color-accent);
 }
 
 /* Secties: herbruikbare blokken */
@@ -137,12 +154,6 @@ strong { font-weight: 600; }
 }
 
 .section__title { max-width: 22ch; }
-.section__intro {
-  font-size: 1.125rem;
-  color: var(--color-text-muted);
-  max-width: 46ch;
-}
-
 .text-highlight {
   font-size: 1.2rem;
   font-weight: 500;
@@ -247,6 +258,10 @@ strong { font-weight: 600; }
 }
 .brand svg { flex: 0 0 auto; }
 .brand:hover { color: var(--color-on-primary); }
+.brand__accent { color: var(--color-accent); }
+.brand-logo__body { fill: var(--color-accent); }
+.brand-logo__roof { stroke: var(--color-on-primary); }
+.brand-logo__leaf { fill: var(--color-primary); }
 
 .site-header--solid {
   background: rgb(14 42 30 / 0.92);
@@ -303,7 +318,7 @@ strong { font-weight: 600; }
 }
 .nav-toggle svg { display: block; }
 
-@media (max-width: 64em) {
+@media (max-width: 64em) { /* --bp-nav */
   .nav-toggle { display: block; }
   .site-nav {
     position: absolute;
@@ -343,6 +358,7 @@ strong { font-weight: 600; }
   display: grid;
   align-items: center;
   min-height: 92vh;
+  min-height: 92svh;
   padding-block: calc(var(--header-height) + 4rem) var(--space-section);
   color: var(--color-text-invert);
   overflow: hidden;
@@ -434,7 +450,7 @@ strong { font-weight: 600; }
 }
 .why__body p { max-width: 62ch; }
 
-@media (max-width: 50em) {
+@media (max-width: 50em) { /* --bp-tablet */
   .why__grid { grid-template-columns: 1fr; gap: var(--space-2); }
 }
 
@@ -550,7 +566,7 @@ strong { font-weight: 600; }
   max-width: 60ch;
 }
 
-@media (max-width: 50em) {
+@media (max-width: 50em) { /* --bp-tablet */
   .detail__grid {
     grid-template-columns: 1fr;
     gap: var(--space-3);
@@ -645,23 +661,23 @@ strong { font-weight: 600; }
   font-size: 0.85rem;
 }
 
-@media (max-width: 50em) {
+@media (max-width: 50em) { /* --bp-tablet */
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .footer-brand { grid-column: 1 / -1; }
 }
-@media (max-width: 30em) {
+@media (max-width: 30em) { /* --bp-small */
   .footer-grid { grid-template-columns: 1fr; }
 }
 
 /* ============================================================
    11. Reveal-microinteractie
    ============================================================ */
-.reveal {
+.js .reveal {
   opacity: 0;
   transform: translateY(24px);
   transition: opacity 0.7s ease, transform 0.7s ease;
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: translateY(0);
 }
@@ -671,15 +687,15 @@ strong { font-weight: 600; }
     animation-duration: 0.001s !important;
     transition-duration: 0.001s !important;
   }
-  .reveal { opacity: 1; transform: none; }
+  .js .reveal { opacity: 1; transform: none; }
 }
 
 /* ============================================================
    12. Responsive sectie-ruimte
    ============================================================ */
-@media (max-width: 40em) {
+@media (max-width: 40em) { /* --bp-mobile */
   :root { --space-section: 3rem; }
-  .hero { min-height: 88vh; }
+  .hero { min-height: 88vh; min-height: 88svh; }
   .cards { grid-template-columns: 1fr; margin-top: var(--space-4); }
   .btn { width: 100%; }
   .hero__actions { flex-direction: column; }
